@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const navLinks = [
   { name: 'About', href: '#about' },
@@ -33,7 +34,8 @@ export default function SiteHeader() {
     )}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
-          <Link href="#home" className="flex items-center">
+          <Link href="#home" className="flex items-center gap-2">
+            <Image src="/icon.png" alt="Engr,Law logo" width={32} height={32} className="rounded-md" />
             <span className="text-xl font-bold tracking-wider text-foreground font-headline">
               Engr,Law
             </span>
@@ -63,7 +65,8 @@ export default function SiteHeader() {
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <nav className="flex flex-col h-full p-6">
                   <div className="flex justify-between items-center mb-8">
-                     <Link href="#home" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
+                     <Link href="#home" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
+                        <Image src="/icon.png" alt="Engr,Law logo" width={32} height={32} className="rounded-md" />
                         <span className="text-xl font-bold tracking-wider text-foreground font-headline">
                           Engr,Law
                         </span>

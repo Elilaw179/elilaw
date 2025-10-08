@@ -13,7 +13,7 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 22,
+          fontSize: 20,
           background: '#008080',
           width: '100%',
           height: '100%',
@@ -23,9 +23,10 @@ export default function Icon() {
           color: '#EBF4F4',
           borderRadius: '8px',
           fontWeight: 800,
+          fontFamily: 'Inter',
         }}
       >
-        E
+        EL
       </div>
     ),
     {
