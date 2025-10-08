@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import { ModeToggle } from './mode-toggle';
 
 const navLinks = [
   { name: 'About', href: '#about' },
@@ -35,9 +36,9 @@ export default function SiteHeader() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           <Link href="#home" className="flex items-center gap-2">
-            <Image src="/icon.png" alt="Engr,Law logo" width={32} height={32} className="rounded-md" />
+            <Image src="/icon.png" alt="Elisha Lawrence Sunday logo" width={32} height={32} className="rounded-md" />
             <span className="text-xl font-bold tracking-wider text-foreground font-headline">
-              Engr,Law
+              Elisha Lawrence Sunday
             </span>
           </Link>
 
@@ -51,10 +52,12 @@ export default function SiteHeader() {
              <Button asChild className="bg-primary hover:bg-primary/80">
                 <Link href="#contact">Hire Me</Link>
               </Button>
+              <ModeToggle />
           </nav>
 
           {/* Mobile Navigation */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-2">
+            <ModeToggle />
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -66,9 +69,9 @@ export default function SiteHeader() {
                 <nav className="flex flex-col h-full p-6">
                   <div className="flex justify-between items-center mb-8">
                      <Link href="#home" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-                        <Image src="/icon.png" alt="Engr,Law logo" width={32} height={32} className="rounded-md" />
+                        <Image src="/icon.png" alt="Elisha Lawrence Sunday logo" width={32} height={32} className="rounded-md" />
                         <span className="text-xl font-bold tracking-wider text-foreground font-headline">
-                          Engr,Law
+                          Elisha Lawrence Sunday
                         </span>
                       </Link>
                       <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
