@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter } from 'lucide-react';
+import { Github, Linkedin, Twitter, Facebook, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from './ui/button';
 
@@ -17,6 +17,16 @@ const socialLinks = [
     name: 'Twitter',
     url: 'https://twitter.com',
     icon: <Twitter className="h-5 w-5" />,
+  },
+  {
+    name: 'Facebook',
+    url: 'https://facebook.com',
+    icon: <Facebook className="h-5 w-5" />,
+  },
+  {
+    name: 'Instagram',
+    url: 'https://instagram.com',
+    icon: <Instagram className="h-5 w-5" />,
   },
 ];
 
