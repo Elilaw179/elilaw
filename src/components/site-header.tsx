@@ -6,7 +6,6 @@ import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
 import { ModeToggle } from './mode-toggle';
 
 const navLinks = [
@@ -36,9 +35,8 @@ export default function SiteHeader() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           <Link href="#home" className="flex items-center gap-2">
-            <Image src="/icon.png" alt="Elisha Lawrence Sunday logo" width={32} height={32} className="rounded-md" />
             <span className="text-xl font-bold tracking-wider text-foreground font-headline">
-              Elisha Lawrence Sunday
+              Elisha Sunday
             </span>
           </Link>
 
@@ -69,9 +67,8 @@ export default function SiteHeader() {
                 <nav className="flex flex-col h-full p-6">
                   <div className="flex justify-between items-center mb-8">
                      <Link href="#home" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-                        <Image src="/icon.png" alt="Elisha Lawrence Sunday logo" width={32} height={32} className="rounded-md" />
                         <span className="text-xl font-bold tracking-wider text-foreground font-headline">
-                          Elisha Lawrence Sunday
+                          Elisha Sunday
                         </span>
                       </Link>
                       <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
