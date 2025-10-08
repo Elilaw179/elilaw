@@ -35,7 +35,7 @@ export default function SiteHeader() {
         <div className="flex h-20 items-center justify-between">
           <Link href="#home" className="flex items-center">
             <span className="text-xl font-bold tracking-wider text-foreground font-headline">
-              Elisha Lawrence
+              Engr,Law
             </span>
           </Link>
 
@@ -65,7 +65,7 @@ export default function SiteHeader() {
                   <div className="flex justify-between items-center mb-8">
                      <Link href="#home" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
                         <span className="text-xl font-bold tracking-wider text-foreground font-headline">
-                          Elisha Lawrence
+                          Engr,Law
                         </span>
                       </Link>
                       <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
