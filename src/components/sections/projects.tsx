@@ -56,7 +56,10 @@ export default function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2">
+        <motion.div 
+          className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2"
+          layout
+        >
           <AnimatePresence>
             {filteredProjects.map((project, index) => {
               const projectImage = getProjectImage(project.id);
@@ -64,12 +67,14 @@ export default function ProjectsSection() {
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.5, ease: 'easeInOut' }}
+                  whileHover={{ y: -5 }}
+                  className="h-full"
                 >
-                  <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-primary/50">
+                  <Card className="h-full flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:border-primary/50 group">
                     <CardHeader>
                       <div className="aspect-video relative overflow-hidden rounded-lg">
                         {projectImage && (
@@ -77,7 +82,7 @@ export default function ProjectsSection() {
                             src={projectImage.imageUrl}
                             alt={project.title}
                             fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                             data-ai-hint={projectImage.imageHint}
                           />
                         )}
@@ -113,7 +118,7 @@ export default function ProjectsSection() {
               );
             })}
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

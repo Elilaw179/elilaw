@@ -1,6 +1,9 @@
+'use client';
+
 import { skillCategories } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
+import { motion } from 'framer-motion';
 
 export default function SkillsSection() {
   return (
@@ -18,29 +21,35 @@ export default function SkillsSection() {
 
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category, index) => (
-            <Card
+            <motion.div
               key={category.category}
-              className="animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3 font-headline">
-                  <category.icon className="h-6 w-6 text-primary" />
-                  {category.category}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {category.skills.map(skill => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between items-center mb-1">
-                      <h3 className="text-sm font-medium text-foreground">{skill.name}</h3>
-                      <span className="text-sm text-muted-foreground">{skill.level}%</span>
+              <Card
+                className="h-full"
+              >
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3 font-headline">
+                    <category.icon className="h-6 w-6 text-primary" />
+                    {category.category}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {category.skills.map(skill => (
+                    <div key={skill.name}>
+                      <div className="flex justify-between items-center mb-1">
+                        <h3 className="text-sm font-medium text-foreground">{skill.name}</h3>
+                        <span className="text-sm text-muted-foreground">{skill.level}%</span>
+                      </div>
+                      <Progress value={skill.level} className="h-2 [&>div]:bg-accent" />
                     </div>
-                    <Progress value={skill.level} className="h-2 [&>div]:bg-accent" />
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
+                  ))}
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>
