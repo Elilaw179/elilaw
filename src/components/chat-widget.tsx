@@ -101,7 +101,7 @@ export default function ChatWidget() {
                           </Avatar>
                         )}
                         <div
-                          className={`flex flex-col w-full max-w-[320px] leading-1.5 p-3 border-border rounded-xl ${
+                          className={`flex flex-col w-full max-w-[320px] leading-1.5 p-3 rounded-xl ${
                             message.sender === 'user'
                               ? 'bg-primary text-primary-foreground rounded-br-none'
                               : 'bg-muted rounded-bl-none'

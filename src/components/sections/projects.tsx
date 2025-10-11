@@ -63,7 +63,7 @@ export default function ProjectsSection() {
         </div>
 
         <motion.div 
-          className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2"
+          className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2"
           layout
         >
           <AnimatePresence>

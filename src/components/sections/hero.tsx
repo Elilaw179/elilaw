@@ -66,7 +66,7 @@ export default function HeroSection() {
   }, [controls]);
   
   return (
-    <section id="home" className="relative h-dvh min-h-[600px] flex items-center justify-center text-center overflow-hidden">
+    <section id="home" className="relative h-dvh min-h-[700px] flex items-center justify-center text-center overflow-hidden">
        {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -95,7 +95,7 @@ export default function HeroSection() {
           animate={controls}
         >
           <motion.h1 
-            className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl font-headline"
+            className="text-5xl font-extrabold tracking-tight text-foreground sm:text-6xl md:text-7xl font-headline"
             variants={containerVariants}
           >
             {name.split('').map((char, index) => (
