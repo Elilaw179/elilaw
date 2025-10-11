@@ -3,7 +3,8 @@
 import { Button } from '@/components/ui/button';
 import { ArrowDown, Download, MoveRight } from 'lucide-react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useAnimation } from 'framer-motion';
+import { useEffect } from 'react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -43,22 +44,42 @@ const nameVariants = {
 
 export default function HeroSection() {
   const name = "Elisha Sunday";
+  const controls = useAnimation();
+
+  useEffect(() => {
+    const sequence = async () => {
+      // Initial animation
+      await controls.start("visible");
+      
+      // Loop
+      while (true) {
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        await controls.start("hidden");
+        await new Promise(resolve => setTimeout(resolve, 500));
+        await controls.start("visible");
+      }
+    };
+    sequence();
+  }, [controls]);
   
   return (
     <section id="home" className="relative h-dvh min-h-[600px] flex items-center justify-center text-center overflow-hidden">
       <div className="absolute inset-0 bg-background z-10 opacity-80"></div>
-      <div 
+      <motion.div 
         className="absolute inset-0 bg-grid-white/[0.05] z-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, delay: 0.5 }}
         style={{
           maskImage: 'radial-gradient(ellipse at center, transparent 20%, black)'
         }}
-      ></div>
+      ></motion.div>
       <div className="container relative z-20 px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="max-w-3xl mx-auto"
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          animate={controls}
         >
           <motion.h1 
             className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl font-headline"
@@ -103,7 +124,7 @@ export default function HeroSection() {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+        transition={{ delay: 2.5, duration: 0.5 }}
       >
         <Link href="#about" aria-label="Scroll to about section">
           <ArrowDown className="h-8 w-8 text-muted-foreground animate-bounce" />

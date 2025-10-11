@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { sendContactMessage } from '@/app/actions';
 import { Loader2, Send } from 'lucide-react';
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const contactFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -59,8 +60,14 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-24 sm:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-24 sm:py-32 overflow-hidden">
+      <motion.div 
+        className="container mx-auto px-4 sm:px-6 lg:px-8"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
             Get in Touch
@@ -123,7 +130,7 @@ export default function ContactSection() {
             </form>
           </Form>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

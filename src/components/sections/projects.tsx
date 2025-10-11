@@ -31,8 +31,14 @@ export default function ProjectsSection() {
   }, [selectedTech]);
 
   return (
-    <section id="projects" className="py-24 sm:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-24 sm:py-32 overflow-hidden">
+      <motion.div 
+        className="container mx-auto px-4 sm:px-6 lg:px-8"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <div className="mx-auto max-w-2xl lg:max-w-4xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
             My Projects
@@ -119,7 +125,7 @@ export default function ProjectsSection() {
             })}
           </AnimatePresence>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

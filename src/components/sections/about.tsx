@@ -1,15 +1,29 @@
+'use client';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card } from '@/components/ui/card';
+import { motion } from 'framer-motion';
 
 export default function AboutSection() {
   const profileImage = PlaceHolderImages.find((img) => img.id === 'elisha-profile');
 
   return (
-    <section id="about" className="py-24 sm:py-32 bg-muted/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-24 sm:py-32 bg-muted/30 overflow-hidden">
+      <motion.div 
+        className="container mx-auto px-4 sm:px-6 lg:px-8"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-          <div className="lg:col-span-1 flex justify-center animate-fade-in-up">
+          <motion.div 
+            className="lg:col-span-1 flex justify-center"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+          >
             <Card className="rounded-full w-64 h-64 sm:w-80 sm:h-80 overflow-hidden shadow-2xl border-4 border-primary/50">
               {profileImage && (
                 <Image
@@ -22,8 +36,8 @@ export default function AboutSection() {
                 />
               )}
             </Card>
-          </div>
-          <div className="lg:col-span-2 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+          </motion.div>
+          <div className="lg:col-span-2">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
               About Me
             </h2>
@@ -36,7 +50,7 @@ export default function AboutSection() {
             </p>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

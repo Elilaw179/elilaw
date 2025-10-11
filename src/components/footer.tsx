@@ -1,6 +1,8 @@
+'use client';
 import { Github, Linkedin, Twitter, Facebook, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from './ui/button';
+import { motion } from 'framer-motion';
 
 const socialLinks = [
   {
@@ -32,7 +34,13 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-card">
+    <motion.footer 
+      className="bg-card"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
@@ -55,6 +63,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
