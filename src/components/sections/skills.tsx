@@ -3,7 +3,31 @@
 import { skillCategories } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+
+function SkillBar({ skill }: { skill: { name: string; level: number } }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (isInView) {
+      // Animate from 0 to skill.level
+      setValue(skill.level);
+    }
+  }, [isInView, skill.level]);
+
+  return (
+    <div ref={ref}>
+      <div className="flex justify-between items-center mb-1">
+        <h3 className="text-sm font-medium text-foreground">{skill.name}</h3>
+        <span className="text-sm text-muted-foreground">{skill.level}%</span>
+      </div>
+      <Progress value={value} className="h-2 [&>div]:bg-accent" />
+    </div>
+  );
+}
 
 export default function SkillsSection() {
   return (
@@ -40,13 +64,7 @@ export default function SkillsSection() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {category.skills.map(skill => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between items-center mb-1">
-                        <h3 className="text-sm font-medium text-foreground">{skill.name}</h3>
-                        <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                      </div>
-                      <Progress value={skill.level} className="h-2 [&>div]:bg-accent" />
-                    </div>
+                    <SkillBar key={skill.name} skill={skill} />
                   ))}
                 </CardContent>
               </Card>
