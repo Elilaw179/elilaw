@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { ModeToggle } from './mode-toggle';
 
@@ -64,6 +64,9 @@ export default function SiteHeader() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <SheetHeader>
+                   <SheetTitle className='sr-only'>Mobile Menu</SheetTitle>
+                </SheetHeader>
                 <nav className="flex flex-col h-full p-6">
                   <div className="flex justify-between items-center mb-8">
                      <Link href="#home" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
