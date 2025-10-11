@@ -5,6 +5,8 @@ import { ArrowDown, Download, MoveRight } from 'lucide-react';
 import Link from 'next/link';
 import { motion, useAnimation } from 'framer-motion';
 import { useEffect } from 'react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -45,6 +47,7 @@ const nameVariants = {
 export default function HeroSection() {
   const name = "Elisha Sunday";
   const controls = useAnimation();
+  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-background');
 
   useEffect(() => {
     const sequence = async () => {
@@ -64,6 +67,16 @@ export default function HeroSection() {
   
   return (
     <section id="home" className="relative h-dvh min-h-[600px] flex items-center justify-center text-center overflow-hidden">
+       {heroImage && (
+        <Image
+          src={heroImage.imageUrl}
+          alt={heroImage.description}
+          fill
+          className="object-cover"
+          priority
+          data-ai-hint={heroImage.imageHint}
+        />
+      )}
       <div className="absolute inset-0 bg-background z-10 opacity-80"></div>
       <motion.div 
         className="absolute inset-0 bg-grid-white/[0.05] z-0"
