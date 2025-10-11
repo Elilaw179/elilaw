@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { ModeToggle } from './mode-toggle';
+import { useActiveSection } from '@/hooks/use-active-section';
 
 const navLinks = [
   { name: 'About', href: '#about' },
@@ -18,6 +19,8 @@ const navLinks = [
 export default function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const activeSection = useActiveSection(['about', 'skills', 'projects', 'contact']);
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +29,13 @@ export default function SiteHeader() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const getLinkClass = (href: string) => {
+    return cn(
+      'transition-colors',
+      activeSection === href.substring(1) ? 'text-primary font-semibold' : 'text-foreground'
+    );
+  };
 
   return (
     <header className={cn(
@@ -41,13 +51,13 @@ export default function SiteHeader() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-2">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <Button key={link.name} variant="ghost" asChild>
-                <Link href={link.href}>{link.name}</Link>
+                <Link href={link.href} className={getLinkClass(link.href)}>{link.name}</Link>
               </Button>
             ))}
-             <Button asChild className="bg-primary hover:bg-primary/80">
+             <Button asChild className="bg-primary hover:bg-primary/80 ml-2">
                 <Link href="#contact">Hire Me</Link>
               </Button>
               <ModeToggle />
@@ -63,12 +73,9 @@ export default function SiteHeader() {
                   <span className="sr-only">Open menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-                <SheetHeader>
-                   <SheetTitle className='sr-only'>Mobile Menu</SheetTitle>
-                </SheetHeader>
-                <nav className="flex flex-col h-full p-6">
-                  <div className="flex justify-between items-center mb-8">
+              <SheetContent side="right" className="w-[300px] sm:w-[400px] p-0">
+                <nav className="flex flex-col h-full">
+                  <div className="flex justify-between items-center p-6 border-b">
                      <Link href="#home" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
                         <span className="text-xl font-bold tracking-wider font-headline animated-logo-text">
                           Elisha Sunday
@@ -80,7 +87,7 @@ export default function SiteHeader() {
                       </Button>
                   </div>
 
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-4 p-6">
                     {navLinks.map((link) => (
                       <Button
                         key={link.name}
@@ -89,11 +96,11 @@ export default function SiteHeader() {
                         asChild
                         onClick={() => setMobileMenuOpen(false)}
                       >
-                        <Link href={link.href}>{link.name}</Link>
+                        <Link href={link.href} className={getLinkClass(link.href)}>{link.name}</Link>
                       </Button>
                     ))}
                   </div>
-                  <div className="mt-auto">
+                  <div className="mt-auto p-6 border-t">
                     <Button asChild className="w-full bg-primary hover:bg-primary/80" onClick={() => setMobileMenuOpen(false)}>
                         <Link href="#contact">Hire Me</Link>
                     </Button>
