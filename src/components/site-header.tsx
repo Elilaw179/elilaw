@@ -35,7 +35,7 @@ export default function SiteHeader() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           <Link href="#home" className="flex items-center gap-2">
-            <span className="text-xl font-bold tracking-wider text-foreground font-headline">
+            <span className="text-xl font-bold tracking-wider font-headline animated-logo-text">
               Elisha Sunday
             </span>
           </Link>
@@ -67,7 +67,7 @@ export default function SiteHeader() {
                 <nav className="flex flex-col h-full p-6">
                   <div className="flex justify-between items-center mb-8">
                      <Link href="#home" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-                        <span className="text-xl font-bold tracking-wider text-foreground font-headline">
+                        <span className="text-xl font-bold tracking-wider font-headline animated-logo-text">
                           Elisha Sunday
                         </span>
                       </Link>
