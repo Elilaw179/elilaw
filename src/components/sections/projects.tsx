@@ -31,7 +31,7 @@ export default function ProjectsSection() {
   }, [selectedTech]);
 
   return (
-    <section id="projects" className="py-24 sm:py-32 overflow-hidden">
+    <section id="projects" className="py-16 sm:py-32 overflow-hidden">
       <motion.div 
         className="container mx-auto px-4 sm:px-6 lg:px-8"
         initial={{ opacity: 0, y: 50 }}

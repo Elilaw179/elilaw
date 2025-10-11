@@ -8,7 +8,7 @@ export default function AboutSection() {
   const profileImage = PlaceHolderImages.find((img) => img.id === 'elisha-profile');
 
   return (
-    <section id="about" className="py-24 sm:py-32 bg-muted/30 overflow-hidden">
+    <section id="about" className="py-16 sm:py-32 bg-muted/30 overflow-hidden">
       <motion.div 
         className="container mx-auto px-4 sm:px-6 lg:px-8"
         initial={{ opacity: 0, y: 50 }}
