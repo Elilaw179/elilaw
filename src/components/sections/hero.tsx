@@ -10,7 +10,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: 0.1,
       delayChildren: 0.3,
     },
   },
@@ -28,7 +28,22 @@ const itemVariants = {
   },
 };
 
+const nameVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: 'spring',
+      damping: 12,
+      stiffness: 100,
+    },
+  },
+};
+
 export default function HeroSection() {
+  const name = "Elisha Sunday";
+  
   return (
     <section id="home" className="relative h-dvh min-h-[600px] flex items-center justify-center text-center overflow-hidden">
       <div className="absolute inset-0 bg-background z-10 opacity-80"></div>
@@ -47,9 +62,13 @@ export default function HeroSection() {
         >
           <motion.h1 
             className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl font-headline"
-            variants={itemVariants}
+            variants={containerVariants}
           >
-            Elisha Sunday
+            {name.split('').map((char, index) => (
+              <motion.span key={`${char}-${index}`} variants={nameVariants} className="inline-block">
+                {char === ' ' ? '\u00A0' : char}
+              </motion.span>
+            ))}
           </motion.h1>
           <motion.p 
             className="mt-6 text-xl text-primary font-semibold tracking-wide"
