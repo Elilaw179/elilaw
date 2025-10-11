@@ -23,13 +23,14 @@ export default function SkillsSection() {
           {skillCategories.map((category, index) => (
             <motion.div
               key={category.category}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
+              whileHover={{ y: -5, transition: { duration: 0.2 } }}
             >
               <Card
-                className="h-full"
+                className="h-full transition-shadow duration-300 hover:shadow-xl"
               >
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3 font-headline">

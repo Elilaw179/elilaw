@@ -49,7 +49,7 @@ export default function HeroSection() {
             className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl font-headline"
             variants={itemVariants}
           >
-            Elisha Lawrence Sunday
+            Elisha Sunday
           </motion.h1>
           <motion.p 
             className="mt-6 text-xl text-primary font-semibold tracking-wide"
