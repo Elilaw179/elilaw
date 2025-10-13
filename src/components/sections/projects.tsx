@@ -80,7 +80,7 @@ export default function ProjectsSection() {
                   whileHover={{ y: -5 }}
                   className="h-full"
                 >
-                  <Card className="h-full flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl group animated-border-card">
+                  <Card className="h-full flex flex-col overflow-hidden transition-shadow duration-300 group animated-border-card">
                     <CardHeader>
                       <div className="aspect-video relative overflow-hidden rounded-lg">
                         {projectImage && (
