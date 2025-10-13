@@ -60,7 +60,7 @@ export default function SkillsSection() {
               whileHover={{ y: -5, transition: { duration: 0.2 } }}
             >
               <Card
-                className="h-full transition-shadow duration-300 hover:shadow-xl animated-border-card"
+                className="h-full transition-all duration-300 hover:shadow-xl hover:border-accent"
               >
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3 font-headline">
