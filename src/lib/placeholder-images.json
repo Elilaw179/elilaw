@@ -3,13 +3,13 @@
     {
       "id": "hero-background",
       "description": "Abstract background image showing code and technology",
-      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
+      "imageUrl": "/mybg.jpg",
       "imageHint": "code abstract"
     },
     {
       "id": "elisha-profile",
       "description": "Profile picture of Elisha Lawrence Sunday",
-      "imageUrl": "https://picsum.photos/seed/elisha/500/500",
+      "imageUrl": "/eli.jpg",
       "imageHint": "man portrait"
     },
     {

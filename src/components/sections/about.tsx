@@ -31,7 +31,7 @@ export default function AboutSection() {
                   alt={profileImage.description}
                   width={320}
                   height={320}
-                  className="object-cover w-full h-full"
+                  className="object-cover "
                   data-ai-hint={profileImage.imageHint}
                 />
               )}
